@@ -1,0 +1,58 @@
+[
+  {
+    "id": "TD-1",
+    "title": "JSON file store is not durable or concurrent",
+    "description": "Phase-1 data lives in dummy_data/*.json read into memory at function cold start (ADR-003/005). There is no durability, no concurrent-write safety, and the JSON is re-parsed on every serverless cold start. Fine for a tiny read-only catalogue, but it is not a real datastore.",
+    "severity": "med",
+    "repay_when": "When the catalogue needs writes/admin editing, or item count grows past a few hundred — migrate to the SQL schema in ADR-005 behind the existing repo interface."
+  },
+  {
+    "id": "TD-2",
+    "title": "No request validation on the API",
+    "description": "GET endpoints in apps/api have no input validation (query params, :slug) and no response-shape validation against @artevo/types. Malformed input is handled ad hoc.",
+    "severity": "low",
+    "repay_when": "Before any write endpoint is added, or when filters grow beyond category/featured/is_new — introduce Zod validation at the route boundary."
+  },
+  {
+    "id": "TD-3",
+    "title": "No auth, rate limiting, or CORS hardening on the API",
+    "description": "The API is fully public and read-only by design this phase. No authentication, no rate limiting, and CORS is expected to be permissive for the SPA. Acceptable for a public showcase with no sensitive data.",
+    "severity": "low",
+    "repay_when": "Before adding any non-public data, write operations, or a CMS/admin surface — add auth + rate limiting and lock down CORS to known origins."
+  },
+  {
+    "id": "TD-4",
+    "title": "Procedural 3D is stylized, not photoreal",
+    "description": "Furniture is rendered from Three.js primitives keyed by model_type (ADR-004); there are no bespoke GLB assets. Visual fidelity is intentionally stylized and each new model_type requires a code branch rather than a data row.",
+    "severity": "low",
+    "repay_when": "When marketing/brand requires photoreal models, or a 3D-asset pipeline exists — map specific model_type values to GLB loaders (drei useGLTF) without changing the data model."
+  },
+  {
+    "id": "TD-5",
+    "title": "SPA has weak SEO / social previews",
+    "description": "apps/web is a client-rendered Vite SPA (ADR-002). No SSR/SSG means thin SEO and poor link/social unfurl previews. Acceptable for a Phase-1 showcase.",
+    "severity": "low",
+    "repay_when": "If organic search or social sharing becomes a goal — add prerendering for /, /catalogue, /furniture/:slug or migrate that surface to an SSG/SSR framework."
+  },
+  {
+    "id": "TD-6",
+    "title": "No DB indexes or referential integrity yet",
+    "description": "While on the JSON store there are no indexes (furniture.slug, furniture.category_id, furniture_images.furniture_id), no FK enforcement, and no unique-primary-image-per-furniture guarantee. The DDL in ADR-005 lists these as deferred.",
+    "severity": "med",
+    "repay_when": "At the JSON->SQL migration (see TD-1) — create the indexes and the partial unique index on furniture_images(furniture_id) WHERE is_primary listed in ADR-005."
+  },
+  {
+    "id": "TD-7",
+    "title": "Hand-assigned integer ids in seed JSON can collide",
+    "description": "dummy_data/*.json rows carry manually assigned integer ids and FKs (category_id, furniture_id). Manual edits risk id collisions or dangling FKs with nothing to catch them.",
+    "severity": "low",
+    "repay_when": "Before the seed grows or is edited by more than one person — add a validation/seed script (Zod or JSON-schema) that checks id uniqueness and FK integrity in CI."
+  },
+  {
+    "id": "TD-8",
+    "title": "Manual workspace task running (no task graph)",
+    "description": "The pnpm monorepo (ADR-001) has no task-graph/caching tool; builds and dev are driven by root scripts and pnpm --filter. Works at 2 apps + 1 package but does not cache or parallelize intelligently.",
+    "severity": "low",
+    "repay_when": "When build times become painful or a 4th+ package is added — layer Turborepo on top (no file restructuring required)."
+  }
+]

@@ -1,0 +1,181 @@
+{
+  "feature_id": "artevo-living-mvp1",
+  "title": "Artevo Living — Premium Furniture Showcase (MVP1)",
+  "status": "ready",
+  "approval": {
+    "mode": "autonomous",
+    "approved_by": "orchestrator",
+    "approved_at": "2026-06-18"
+  },
+  "pages": [
+    { "route": "/", "name": "Home" },
+    { "route": "/catalogue", "name": "Catalogue" },
+    { "route": "/furniture/:slug", "name": "Detail" }
+  ],
+  "data_model": {
+    "source": "dummy_data/",
+    "tables": ["categories", "furniture", "furniture_images"],
+    "relationships": [
+      "furniture.category_id -> categories.id",
+      "furniture_images.furniture_id -> furniture.id"
+    ]
+  },
+  "stories": [
+    {
+      "id": "US-1",
+      "title": "Aesthetic home page with interactive 3D hero",
+      "priority": "must",
+      "acceptance_criteria": [
+        "Given the app is loaded, when I visit /, then a hero renders a Three.js procedural 3D model that rotates on pointer drag within the canvas.",
+        "Given no WebGL support, when the home page loads, then a static fallback image/placeholder renders with no blank or broken area.",
+        "Given the home page is open, when I look for navigation, then a visible link to /catalogue is present and routes there on click."
+      ],
+      "linked_pages": ["/"]
+    },
+    {
+      "id": "US-2",
+      "title": "Featured collection and new arrivals on home",
+      "priority": "should",
+      "acceptance_criteria": [
+        "Given furniture data is loaded, when I view /, then a Featured section lists items flagged featured (>=1) and a New Arrivals section lists items newest-first.",
+        "Given a home-page item card is shown, when I click it, then I navigate to that item's /furniture/:slug detail view."
+      ],
+      "linked_pages": ["/"]
+    },
+    {
+      "id": "US-3",
+      "title": "Catalogue card grid",
+      "priority": "must",
+      "acceptance_criteria": [
+        "Given furniture data is loaded, when I visit /catalogue, then one card renders per item showing preview image, name, category, and price.",
+        "Given a catalogue card is shown, when I click it, then I navigate to that item's /furniture/:slug detail view."
+      ],
+      "linked_pages": ["/catalogue"]
+    },
+    {
+      "id": "US-4",
+      "title": "Filter catalogue by category",
+      "priority": "should",
+      "acceptance_criteria": [
+        "Given the catalogue is open, when I select a category, then only items matching that category remain visible.",
+        "Given a category filter is active, when I clear it or select All, then every item is visible again."
+      ],
+      "linked_pages": ["/catalogue"]
+    },
+    {
+      "id": "US-5",
+      "title": "Free-text search of catalogue",
+      "priority": "should",
+      "acceptance_criteria": [
+        "Given the catalogue is open, when I type a query, then only items whose name or description contains the query (case-insensitive) remain visible.",
+        "Given a query returns no matches, when results are empty, then an explicit no-results message renders instead of a blank grid."
+      ],
+      "linked_pages": ["/catalogue"]
+    },
+    {
+      "id": "US-6",
+      "title": "Sort catalogue by price and newest",
+      "priority": "could",
+      "acceptance_criteria": [
+        "Given the catalogue is open, when I choose Price low-to-high, cards reorder ascending by price; high-to-low reorders descending.",
+        "Given the catalogue is open, when I choose Newest, then cards reorder by date added, newest first."
+      ],
+      "linked_pages": ["/catalogue"]
+    },
+    {
+      "id": "US-7",
+      "title": "Furniture detail view",
+      "priority": "must",
+      "acceptance_criteria": [
+        "Given an item exists, when I visit its /furniture/:slug, then its name, description, price, and a spec table render.",
+        "Given the slug matches no item, when the page loads, then a not-found state renders with a link back to /catalogue and no crash."
+      ],
+      "linked_pages": ["/furniture/:slug"]
+    },
+    {
+      "id": "US-8",
+      "title": "Image gallery on detail page",
+      "priority": "should",
+      "acceptance_criteria": [
+        "Given an item has >=1 image, when I open its detail page, then a gallery shows all its images and lets me switch the displayed image.",
+        "Given an item has exactly one image, when I open its detail page, then the gallery renders that single image without broken controls."
+      ],
+      "linked_pages": ["/furniture/:slug"]
+    },
+    {
+      "id": "US-9",
+      "title": "Interactive 3D model on detail page",
+      "priority": "should",
+      "acceptance_criteria": [
+        "Given the detail page is open, when the 3D model loads, then I can rotate it via pointer drag within its canvas.",
+        "Given WebGL is unavailable, when the detail page loads, then the gallery/static imagery shows in place of the 3D canvas with no broken area."
+      ],
+      "linked_pages": ["/furniture/:slug"]
+    },
+    {
+      "id": "US-10",
+      "title": "Enquire / request a quote (no cart)",
+      "priority": "must",
+      "acceptance_criteria": [
+        "Given a detail page is open, when I activate the Enquire/Request-a-quote CTA, then a form capturing name, email, and message (item pre-referenced) is presented.",
+        "Given the form is open, when I submit with name and a valid email, then a visible confirmation renders; when email is missing/invalid, an inline validation error renders and submission is blocked."
+      ],
+      "linked_pages": ["/furniture/:slug"]
+    },
+    {
+      "id": "US-11",
+      "title": "Related items on detail page",
+      "priority": "could",
+      "acceptance_criteria": [
+        "Given an item has a category, when I open its detail page, then a Related section shows other items sharing its category (excluding itself), or is hidden if none exist.",
+        "Given a related item is shown, when I click it, then I navigate to that item's detail view."
+      ],
+      "linked_pages": ["/furniture/:slug"]
+    },
+    {
+      "id": "US-12",
+      "title": "Responsive layout across devices",
+      "priority": "must",
+      "acceptance_criteria": [
+        "Given a viewport <=480px, when I view /, /catalogue, and a detail page, then content reflows to a single readable column with no horizontal scroll.",
+        "Given a viewport >=1024px, when I view the catalogue, then cards display in a multi-column grid."
+      ],
+      "linked_pages": ["/", "/catalogue", "/furniture/:slug"]
+    },
+    {
+      "id": "US-13",
+      "title": "Smooth transitions between views",
+      "priority": "should",
+      "acceptance_criteria": [
+        "Given I navigate between routes or open the gallery/3D, when the view changes, then an animated transition (fade/slide) plays rather than an instant hard cut."
+      ],
+      "linked_pages": ["/", "/catalogue", "/furniture/:slug"]
+    },
+    {
+      "id": "US-14",
+      "title": "JSON data normalizes cleanly to SQL",
+      "priority": "must",
+      "acceptance_criteria": [
+        "Given dummy_data/, when inspected, then it contains categories, furniture, and furniture_images collections where furniture.category_id references categories.id and furniture_images.furniture_id references furniture.id.",
+        "Given any furniture record, when read, then it has a unique id and a unique slug."
+      ],
+      "linked_pages": ["/", "/catalogue", "/furniture/:slug"]
+    }
+  ],
+  "wont_have": [
+    { "id": "WH-1", "title": "Cart / checkout / purchasing", "reason": "Explicitly excluded by stakeholder for this phase (display-only)." },
+    { "id": "WH-2", "title": "Payments", "reason": "Deferred; depends on commerce, out of a display-only phase." },
+    { "id": "WH-3", "title": "User accounts / authentication", "reason": "Out of scope; no personalised or persisted state this phase." },
+    { "id": "WH-4", "title": "Real backend database", "reason": "Deferred to a future phase; JSON dummy data is the agreed interim." },
+    { "id": "WH-5", "title": "CMS / admin authoring UI", "reason": "Out of scope; data is hand-authored JSON for MVP1." }
+  ],
+  "assumptions": [
+    "Stakeholder approval granted autonomously; status=ready without live read-back.",
+    "Enquiry submits client-side only (mailto/log/local confirmation); no server persistence.",
+    "Prices are advisory display values from JSON; no transactions.",
+    "3D models are procedurally generated in-browser via Three.js, not authored asset files.",
+    "English-only, single currency, no localisation this phase.",
+    "Each furniture item has a stable unique slug used in /furniture/:slug.",
+    "Images referenced by URL/path in furniture_images; placeholders acceptable."
+  ]
+}

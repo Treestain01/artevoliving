@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "name": "Seating",
+    "slug": "seating",
+    "description": "Sculptural chairs and stools that balance ergonomic comfort with architectural form.",
+    "sort_order": 1
+  },
+  {
+    "id": 2,
+    "name": "Sofas & Lounge",
+    "slug": "sofas-and-lounge",
+    "description": "Generous sofas and lounge pieces engineered for deep, enduring comfort.",
+    "sort_order": 2
+  },
+  {
+    "id": 3,
+    "name": "Tables",
+    "slug": "tables",
+    "description": "Dining, coffee and console tables crafted from honest, long-lasting materials.",
+    "sort_order": 3
+  },
+  {
+    "id": 4,
+    "name": "Lighting",
+    "slug": "lighting",
+    "description": "Atmospheric floor, table and pendant lighting that shapes a room's mood.",
+    "sort_order": 4
+  },
+  {
+    "id": 5,
+    "name": "Storage & Shelving",
+    "slug": "storage-and-shelving",
+    "description": "Modular storage and shelving systems that organise life with quiet elegance.",
+    "sort_order": 5
+  },
+  {
+    "id": 6,
+    "name": "Beds",
+    "slug": "beds",
+    "description": "Upholstered and solid-timber beds designed to anchor a restful bedroom.",
+    "sort_order": 6
+  },
+  {
+    "id": 7,
+    "name": "Outdoor",
+    "slug": "outdoor",
+    "description": "Weather-resilient outdoor seating and tables built for years of open-air living.",
+    "sort_order": 7
+  }
+]

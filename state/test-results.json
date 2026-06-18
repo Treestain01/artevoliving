@@ -1,0 +1,35 @@
+{
+  "feature_id": "artevo-living-mvp1",
+  "run_at": "2026-06-18T00:00:00Z",
+  "gates": {
+    "typecheck": { "packages": ["@artevo/types", "@artevo/api", "@artevo/web"], "passed": true },
+    "production_build": { "target": "apps/web/dist", "passed": true },
+    "api_runtime_smoke": {
+      "passed": true,
+      "checks": [
+        "GET /api/categories -> 7 categories",
+        "GET /api/furniture?featured=true -> 7 items with model_type/color_hex/primary_image",
+        "GET /api/furniture/:slug (unknown) -> 404"
+      ]
+    }
+  },
+  "suites": {
+    "api": { "runner": "node:test", "tests": 6, "passed": 6, "failed": 0 },
+    "web": { "runner": "vitest", "tests": 6, "passed": 6, "failed": 0 }
+  },
+  "totals": { "tests": 12, "passed": 12, "failed": 0 },
+  "perf": {
+    "initial_js_gzip_kb": 100,
+    "note": "Three.js (~248 kB gzip) code-split into on-demand chunks; loads only on Home + Detail."
+  },
+  "review": {
+    "reviewer": "pragmatic-code-reviewer",
+    "fixed": [
+      "Detail gallery view index reset across navigation (key on slug)",
+      "EnquireModal returns focus to trigger on close",
+      "Replaced invalid role=tab with aria-pressed buttons",
+      "Validate ?sort= against allowed values",
+      "Catalogue search input resyncs with URL on back/forward"
+    ]
+  }
+}

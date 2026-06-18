@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "project": "Artevo Living",
+    "aesthetic": "dark, elegant, premium furniture showcase (Herman Miller / Muuto / Vitra)",
+    "defaultTheme": "dark",
+    "designSource": "ui-ux-pro-max --design-system 'premium furniture ecommerce showcase luxury dark elegant minimal' -> pattern Minimal Single Column, typography Classic Elegant, color E-commerce Luxury (premium dark + gold). Light palette inverted to dark default; gold tuned for WCAG AA on dark."
+  },
+  "colors": {
+    "dark": {
+      "bg": "#0C0A09",
+      "surface": "#1C1917",
+      "surfaceRaised": "#292524",
+      "border": "#3A3531",
+      "borderStrong": "#57534E",
+      "fg": "#F5F5F4",
+      "fgMuted": "#A8A29E",
+      "fgSubtle": "#78716C",
+      "accent": "#D4A24E",
+      "accentHover": "#E0B468",
+      "accentFg": "#1C1917",
+      "success": "#6FBF8B",
+      "warning": "#E0B468",
+      "danger": "#F08C7A",
+      "scrim": "rgba(12,10,9,0.72)"
+    },
+    "light": {
+      "bg": "#FAFAF9",
+      "surface": "#FFFFFF",
+      "surfaceRaised": "#F5F5F4",
+      "border": "#D6D3D1",
+      "borderStrong": "#A8A29E",
+      "fg": "#0C0A09",
+      "fgMuted": "#57534E",
+      "fgSubtle": "#78716C",
+      "accent": "#A16207",
+      "accentHover": "#854D0E",
+      "accentFg": "#FFFFFF",
+      "success": "#15803D",
+      "warning": "#A16207",
+      "danger": "#DC2626",
+      "scrim": "rgba(12,10,9,0.50)"
+    }
+  },
+  "fonts": {
+    "display": ["Playfair Display", "Georgia", "serif"],
+    "body": ["Inter", "system-ui", "sans-serif"],
+    "mono": ["JetBrains Mono", "ui-monospace", "monospace"],
+    "googleFontsImport": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+    "scale": {
+      "display": { "size": "4.5rem", "lineHeight": "1.05", "weight": 600, "family": "display", "tracking": "-0.01em" },
+      "h1": { "size": "3rem", "lineHeight": "1.1", "weight": 600, "family": "display", "tracking": "-0.01em" },
+      "h2": { "size": "2.25rem", "lineHeight": "1.15", "weight": 500, "family": "display" },
+      "h3": { "size": "1.5rem", "lineHeight": "1.25", "weight": 500, "family": "display" },
+      "bodyLg": { "size": "1.125rem", "lineHeight": "1.6", "weight": 400, "family": "body" },
+      "body": { "size": "1rem", "lineHeight": "1.6", "weight": 400, "family": "body" },
+      "label": { "size": "0.875rem", "lineHeight": "1.4", "weight": 500, "family": "body" },
+      "eyebrow": { "size": "0.75rem", "lineHeight": "1.4", "weight": 600, "family": "body", "tracking": "0.12em", "transform": "uppercase" },
+      "monoPrice": { "size": "1.125rem", "lineHeight": "1.4", "weight": 500, "family": "mono", "featureSettings": "tabular-nums" },
+      "monoSpec": { "size": "0.875rem", "lineHeight": "1.5", "weight": 400, "family": "mono", "featureSettings": "tabular-nums" }
+    }
+  },
+  "spacing": {
+    "0": "0",
+    "1": "0.25rem",
+    "2": "0.5rem",
+    "3": "0.75rem",
+    "4": "1rem",
+    "5": "1.25rem",
+    "6": "1.5rem",
+    "8": "2rem",
+    "10": "2.5rem",
+    "12": "3rem",
+    "16": "4rem",
+    "20": "5rem",
+    "24": "6rem",
+    "32": "8rem",
+    "base": "4px",
+    "containerMax": "1440px",
+    "prose": "65ch"
+  },
+  "radius": {
+    "none": "0",
+    "sm": "0.25rem",
+    "md": "0.5rem",
+    "lg": "0.75rem",
+    "xl": "1.25rem",
+    "full": "9999px"
+  },
+  "shadows": {
+    "e0": "none",
+    "e1": "0 1px 2px rgba(0,0,0,0.40)",
+    "e2": "0 8px 24px -8px rgba(0,0,0,0.55)",
+    "e3": "0 24px 60px -16px rgba(0,0,0,0.65)",
+    "glowAccent": "0 0 0 1px #D4A24E, 0 8px 28px -8px rgba(212,162,78,0.35)"
+  },
+  "breakpoints": {
+    "xs": "375px",
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px",
+    "xl": "1440px"
+  },
+  "motion": {
+    "enter": "240ms",
+    "exit": "168ms",
+    "micro": "180ms",
+    "hover": "200ms",
+    "easeOut": "cubic-bezier(0.16,1,0.3,1)",
+    "easeIn": "cubic-bezier(0.7,0,0.84,0)",
+    "autoRotateSecPerRev": 8,
+    "autoRotateIdleResumeSec": 4,
+    "respectsReducedMotion": true
+  },
+  "components": {
+    "button": {
+      "height": "44px",
+      "paddingX": "1rem",
+      "radius": "md",
+      "transition": "background,border-color,box-shadow 180ms ease-out",
+      "variants": {
+        "primary": { "fill": "accent", "text": "accentFg", "hoverFill": "accentHover", "hoverShadow": "e2" },
+        "secondary": { "fill": "transparent", "text": "fg", "border": "borderStrong", "hoverFill": "surfaceRaised" },
+        "ghost": { "fill": "transparent", "text": "fgMuted", "hoverFill": "surfaceRaised", "hoverText": "fg" }
+      },
+      "focus": "2px accent ring, 2px offset",
+      "disabled": { "opacity": 0.5, "cursor": "not-allowed" },
+      "iconButtonMin": "44x44px"
+    },
+    "card": {
+      "fill": "surface",
+      "border": "1px border",
+      "radius": "lg",
+      "imageAspectRatio": "4/5",
+      "textPadding": "1rem",
+      "hover": { "shadow": "e2", "border": "borderStrong", "imageScale": 1.03, "nameColor": "accent" },
+      "focus": "glowAccent"
+    },
+    "modalScrim": { "color": "scrim", "blur": "4px" },
+    "viewerFrame": { "radius": "xl", "loadingSpinner": "gold ring on surface", "fallback": "static product image + caption" }
+  },
+  "screens": [
+    {
+      "id": "home",
+      "route": "/",
+      "priority": "must+should",
+      "states": ["empty", "loading", "loaded", "error"],
+      "components": ["Navbar", "Hero3DCanvas", "PrimaryCTA", "FeaturedStrip", "ProductCard", "NewArrivalsGrid", "StorySplit", "Footer", "SkipLink"]
+    },
+    {
+      "id": "catalogue",
+      "route": "/catalogue",
+      "priority": "must",
+      "states": ["empty", "loading", "loaded", "error"],
+      "components": ["Navbar", "CategoryFilterFieldset", "SearchInput", "SortSelect", "ProductGrid", "ProductCard", "SkeletonCard", "EmptyState", "ErrorState", "MobileFiltersSheet", "ResultCountLive"]
+    },
+    {
+      "id": "detail",
+      "route": "/furniture/:slug",
+      "priority": "must+should+could",
+      "states": ["empty", "loading", "loaded", "error"],
+      "components": ["Navbar", "Breadcrumb", "Model3DViewer", "GalleryThumbnails", "ProductHeader", "PriceBadge", "AvailabilityBadge", "SpecTable", "EnquireCTA", "EnquireModal", "RelatedRow", "ProductCard", "NotFoundState", "Footer"]
+    }
+  ],
+  "interactions": [
+    { "trigger": "3D model idle", "result": "auto-rotates ~8s/rev until pointer interaction; resumes after 4s idle" },
+    { "trigger": "3D model drag / scroll", "result": "orbit rotate / zoom; double-click or Reset returns to default framing" },
+    { "trigger": "Product card hover", "result": "lift to e2, image scale 1.03, name to accent (200ms ease-out)" },
+    { "trigger": "Category radio change", "result": "client-side filter, updates ?category= URL, result count announced via aria-live" },
+    { "trigger": "Search input", "result": "debounced 250ms filter on name/material/category; clear button inside field" },
+    { "trigger": "Sort select", "result": "reorders grid (price asc/desc, newest), persists to ?sort= URL" },
+    { "trigger": "Product card click/Enter", "result": "navigate to /furniture/:slug; back restores scroll + filter state" },
+    { "trigger": "Gallery thumbnail select", "result": "crossfade frame between 3D model and still photos (150ms); active thumb gets accent ring + aria-pressed" },
+    { "trigger": "Enquire CTA click", "result": "open Enquire modal (scale+fade from origin 220ms, scrim+blur); focus first field" },
+    { "trigger": "Enquire submit", "result": "submitting (spinner, disabled) -> success (checkmark) or error (role=alert near field, first invalid focused)" },
+    { "trigger": "Route change", "result": "content fade 180ms + 12px directional rise; one-shot; disabled under reduced-motion" },
+    { "trigger": "prefers-reduced-motion", "result": "no auto-rotate (static render/fallback image), no scroll-reveal, no image scale; color hovers retained" }
+  ],
+  "accessibility": {
+    "contrastVerifiedDarkAA": true,
+    "focusRingsNeverRemoved": true,
+    "iconButtonsHaveAriaLabels": true,
+    "icon3DCanvas": "role=img + aria-label + keyboard rotate/zoom + aria-busy on load",
+    "resultCountAriaLive": "polite",
+    "modalFocusTrap": true,
+    "reducedMotionFallback": "static framed render / first gallery image doubles as no-WebGL + error path",
+    "colorNotSoleIndicator": "availability badge uses icon + text"
+  },
+  "status": "ready"
+}

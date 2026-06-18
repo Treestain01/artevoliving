@@ -1,0 +1,95 @@
+{
+  "feature_id": "artevo-living-mvp1",
+  "updated_at": "2026-06-18T00:00:00Z",
+  "summary": "Artevo Living MVP-1 — premium furniture showcase (display-only). Monorepo (pnpm) shipped: shared types, Express API over JSON seed, React+Vite+R3F web app. All tickets done; typecheck + 12 tests + production build green.",
+  "tickets": [
+    {
+      "id": "T-1",
+      "title": "packages/types — shared entity + DTO contract",
+      "assignee": "BE",
+      "depends_on": [],
+      "linked_stories": ["US-14"],
+      "status": "done"
+    },
+    {
+      "id": "T-2",
+      "title": "API: repository over dummy_data + GET categories/furniture/:slug/related",
+      "assignee": "BE",
+      "depends_on": ["T-1"],
+      "linked_stories": ["US-3", "US-7", "US-11", "US-14"],
+      "status": "done"
+    },
+    {
+      "id": "T-3",
+      "title": "Web foundation: Vite+TS, Tailwind from design tokens, theming, router, API client",
+      "assignee": "FE",
+      "depends_on": ["T-1"],
+      "linked_stories": ["US-12", "US-13"],
+      "status": "done"
+    },
+    {
+      "id": "T-4",
+      "title": "Procedural 3D layer: FurnitureModel (6 types), ModelViewer, HeroScene (zero-network)",
+      "assignee": "FE",
+      "depends_on": ["T-3"],
+      "linked_stories": ["US-1", "US-9"],
+      "status": "done"
+    },
+    {
+      "id": "T-5",
+      "title": "Home page: 3D hero + featured + new arrivals + story",
+      "assignee": "FE",
+      "depends_on": ["T-3", "T-4"],
+      "linked_stories": ["US-1", "US-2"],
+      "status": "done"
+    },
+    {
+      "id": "T-6",
+      "title": "Catalogue: grid + category filter + search + sort (URL-synced)",
+      "assignee": "FE",
+      "depends_on": ["T-3"],
+      "linked_stories": ["US-3", "US-4", "US-5", "US-6"],
+      "status": "done"
+    },
+    {
+      "id": "T-7",
+      "title": "Detail: 3D viewer + gallery + specs + related + enquire modal",
+      "assignee": "FE",
+      "depends_on": ["T-3", "T-4"],
+      "linked_stories": ["US-7", "US-8", "US-9", "US-10", "US-11"],
+      "status": "done"
+    },
+    {
+      "id": "T-8",
+      "title": "dummy_data seed (7 categories, 24 items, 58 images) + SQL-shaped JSON",
+      "assignee": "BE",
+      "depends_on": ["T-1"],
+      "linked_stories": ["US-14"],
+      "status": "done"
+    },
+    {
+      "id": "T-9",
+      "title": "Perf: code-split Three.js so it loads only on Home/Detail",
+      "assignee": "FE",
+      "depends_on": ["T-5", "T-7"],
+      "linked_stories": ["US-12"],
+      "status": "done"
+    },
+    {
+      "id": "T-10",
+      "title": "Vercel deploy config (serverless API wrap + static web)",
+      "assignee": "ARCH",
+      "depends_on": ["T-2"],
+      "linked_stories": [],
+      "status": "done"
+    },
+    {
+      "id": "T-11",
+      "title": "Review gate: code review + fixes (gallery key, modal focus-return, ARIA, sort validation, search resync)",
+      "assignee": "QA",
+      "depends_on": ["T-5", "T-6", "T-7"],
+      "linked_stories": [],
+      "status": "done"
+    }
+  ]
+}
