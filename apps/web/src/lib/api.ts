@@ -7,9 +7,15 @@ import type {
 /**
  * Typed client for the Artevo API. The frontend talks ONLY to these functions — never
  * to the JSON files directly — so the JSON→SQL migration is invisible here (ADR-003).
+ *
+ * Base URL:
+ *  - Local dev: `VITE_API_BASE_URL` is unset, so requests go to `/api` and the Vite dev
+ *    server proxies them to the Express API on :3001 (see vite.config.ts).
+ *  - Production (separate Vercel deployments): set `VITE_API_BASE_URL` to the API
+ *    deployment's origin (e.g. https://artevo-api.vercel.app) at build time.
  */
 
-const BASE = '/api';
+const BASE = `${import.meta.env.VITE_API_BASE_URL ?? ''}/api`;
 
 export class ApiError extends Error {
   constructor(

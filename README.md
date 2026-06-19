@@ -71,13 +71,32 @@ and falls back to a still image when WebGL is unavailable.
 
 ## Deploying to Vercel
 
-The repo includes `vercel.json`:
+The web app and the API deploy as **two separate Vercel projects** from this one repo, each
+with its own `vercel.json` and a different **Root Directory**. Both must keep Vercel's
+*"Include files outside of the Root Directory"* setting **on** (default for monorepos) so the
+pnpm workspace resolves.
 
-- **Build**: `pnpm run build:web` → static output in `apps/web/dist`.
-- **API**: `api/index.ts` is deployed as a serverless function wrapping the Express app; the
-  `dummy_data/` directory is bundled via `includeFiles`, and `/api/*` is rewritten to it.
+### 1. API project (`apps/api`)
 
-Import the repo in Vercel, keep the repo root as the project root, and deploy. No env vars needed.
+- New Vercel Project → import this repo → set **Root Directory = `apps/api`**.
+- `apps/api/vercel.json` builds `@artevo/types`, copies `dummy_data/` into the app, and deploys
+  `api/[...path].ts` as a catch-all serverless function wrapping the Express app. The seed JSON
+  is bundled via `includeFiles`.
+- No env vars required. After it deploys, note its URL (e.g. `https://artevo-api.vercel.app`).
+  CORS is open, so the web app can call it cross-origin.
+
+### 2. Web project (`apps/web`)
+
+- New Vercel Project → import the same repo → set **Root Directory = `apps/web`**.
+- `apps/web/vercel.json` builds `@artevo/types` then the Vite app, outputs `dist`, and adds the
+  SPA fallback rewrite.
+- Add an **Environment Variable** `VITE_API_BASE_URL` = the API project's URL (from step 1).
+  Vite inlines it at build time, so it must be set **before** the build. See `apps/web/.env.example`.
+
+That's it — pushes to the repo trigger both deployments independently.
+
+> **Local dev** needs no env var: `VITE_API_BASE_URL` is unset, so the web app calls `/api`
+> and the Vite dev server proxies it to the Express server on `:3001`.
 
 ## SDLC artifacts
 

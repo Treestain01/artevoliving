@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
+  "buildCommand": "cd ../.. && pnpm --filter @artevo/types build && rm -rf apps/api/dummy_data && cp -r dummy_data apps/api/dummy_data",
+  "outputDirectory": "public",
+  "functions": {
+    "api/[...path].ts": {
+      "includeFiles": "dummy_data/**"
+    }
+  }
+}

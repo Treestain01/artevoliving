@@ -18,3 +18,10 @@ pnpm-debug.log*
 .env.*.local
 *.tsbuildinfo
 .vite/
+
+# API build-time copy of the seed data (created by apps/api/vercel.json buildCommand)
+apps/api/dummy_data/
+
+# Large source PDF + raw extraction (not tracked)
+dummy_data/sample_data.pdf
+dummy_data/sample_data_extracted.txt

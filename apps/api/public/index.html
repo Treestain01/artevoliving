@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artevo Living — API</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #0c0a09;
+        color: #f5f5f4;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      main {
+        max-width: 36rem;
+        padding: 2rem;
+        text-align: center;
+      }
+      h1 {
+        font-weight: 600;
+      }
+      code {
+        color: #d4a24e;
+      }
+      a {
+        color: #d4a24e;
+      }
+      ul {
+        text-align: left;
+        display: inline-block;
+        line-height: 1.9;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Artevo Living — API</h1>
+      <p>Read-only REST API for the Artevo Living furniture showcase.</p>
+      <ul>
+        <li><code>GET /api/health</code></li>
+        <li><code>GET /api/categories</code></li>
+        <li><code>GET /api/furniture</code></li>
+        <li><code>GET /api/furniture/:slug</code></li>
+        <li><code>GET /api/furniture/:slug/related</code></li>
+      </ul>
+      <p><a href="/api/health">Check health →</a></p>
+    </main>
+  </body>
+</html>
