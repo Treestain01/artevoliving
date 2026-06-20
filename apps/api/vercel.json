@@ -5,8 +5,9 @@
   "buildCommand": "cd ../.. && pnpm --filter @artevo/types build && rm -rf apps/api/dummy_data && cp -r dummy_data apps/api/dummy_data",
   "outputDirectory": "public",
   "functions": {
-    "api/[...path].ts": {
+    "api/index.ts": {
       "includeFiles": "dummy_data/**"
     }
-  }
+  },
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api" }]
 }

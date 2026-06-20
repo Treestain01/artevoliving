@@ -1,10 +1,11 @@
 /**
  * Vercel serverless entry for the API deployment.
  *
- * This file is a catch-all function: with the API project's Root Directory set to
- * `apps/api`, Vercel turns `api/[...path].ts` into a function that handles every
- * `/api/*` request. We hand the request straight to the same Express app used in local
- * dev (`src/app.ts`), so the contract is identical in both environments.
+ * With the API project's Root Directory set to `apps/api`, Vercel turns `api/index.ts`
+ * into a function served at `/api`. The `rewrites` rule in vercel.json maps every
+ * `/api/*` path (any depth) to this function, and Vercel preserves the original request
+ * URL — so the Express app (mounted at `/api` in src/app.ts) routes nested paths like
+ * `/api/furniture/:slug` correctly.
  *
  * The `dummy_data/` directory is copied into this app and bundled via `includeFiles`
  * (see vercel.json); `src/data-source.ts` resolves it at runtime.
